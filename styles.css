@@ -78,12 +78,6 @@
   color: var(--ps-danger);
 }
 
-.tools {
-  display: flex;
-  gap: var(--ps-space-2);
-  justify-content: center;
-}
-
 .tip {
   margin-top: var(--ps-space-3);
   text-align: center;
