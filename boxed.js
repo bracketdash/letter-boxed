@@ -8,6 +8,8 @@
   "use strict";
 
   const Words = root.AnnaGram || require("anna-gram");
+  // Swearing and slurs, which the page never brings up by itself. (A browser may hold an AnnaGram from before isRude.)
+  const isRude = Words.isRude || (() => false);
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 
   const SIZE = 12;
@@ -29,13 +31,13 @@
   }
 
   /* ---------- the dictionary ----------
-     ENABLE (no names, no hyphens) is the list of possible words. The common list runs
+     ENABLE (no names, no hyphens), less the rude words, is the list of possible words. The common list runs
      from the most used word down, so a word's place in it says how well known it is. */
   let dict = null;
   function dictionary() {
     if (dict) return dict;
     const rank = Words.ranks("common");
-    const words = Words.list("enable").filter((w) => w.length >= MIN && !/(.)\1/.test(w)); // a double letter never fits
+    const words = Words.list("enable").filter((w) => w.length >= MIN && !/(.)\1/.test(w) && !isRude(w)); // a double letter never fits
     dict = words.map((word) => ({ word, mask: mask(word), rank: rank.has(word) ? rank.get(word) : RARE }));
     return dict;
   }

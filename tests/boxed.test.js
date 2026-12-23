@@ -5,7 +5,7 @@ const W = require("anna-gram");
 const Random = require("playset/utils").random;
 const { check, eq, section, done } = require("./check.js").suite();
 
-const ENABLE = W.list("enable");
+const ENABLE = W.list("enable").filter((w) => !W.isRude(w)); // rude words are left out
 const COMMON = new Set(W.list("common"));
 
 /** The words the rules allow, written out plainly. */
@@ -31,6 +31,10 @@ section("random puzzles", () => {
   check("twelve different letters each", puzzles.every((p) => p.length === 12 && !B.repeats(p).length), puzzles);
   check("each can be done in two common words or fewer", puzzles.every((p) => { const s = B.solve(p); return s.answers.length && s.answers[0].words.length <= 2; }));
   eq("the same seed gives the same puzzle", B.randomPuzzle(Random.seeded("x")), B.randomPuzzle(Random.seeded("x")));
+});
+
+section("rude words", () => {
+  eq("never one of the words", ["shoctiaunkrp", ...puzzles].flatMap((p) => B.playable(p)).map((w) => w.word).filter(W.isRude), []);
 });
 
 section("the answers match the rules", () => {
