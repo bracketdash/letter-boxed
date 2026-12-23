@@ -1,0 +1,155 @@
+/* Letter Boxed Solver: only what's particular to this app.
+   The frame, controls and colors come from Playset (playset.css). */
+
+.lead { margin-bottom: var(--ps-space-3); }
+
+/* ---------- the box ----------
+   A square with three dots on each side, and a text box outside each dot. */
+
+.box {
+  aspect-ratio: 1;
+  margin: 0 auto var(--ps-space-4);
+  max-width: 320px;
+  position: relative;
+  width: 100%;
+}
+
+.box svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.edge {
+  fill: var(--ps-surface-2);
+  stroke: var(--ps-line-strong);
+  stroke-width: 2.5;
+}
+
+.dot {
+  fill: var(--ps-surface);
+  stroke: var(--ps-line-strong);
+  stroke-width: 2.5;
+}
+
+.dot.is-used {
+  fill: var(--ps-accent);
+  stroke: var(--ps-accent);
+}
+
+/* The words of the answer that's picked: every other one is dashed, so color isn't the only way to tell. */
+.line {
+  fill: none;
+  stroke: var(--ps-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.line:nth-child(even) {
+  stroke: var(--ps-piece-orange);
+  stroke-dasharray: 2 8;
+}
+
+.cell {
+  background: var(--ps-surface-3);
+  border: 0;
+  border-radius: var(--ps-radius);
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: 22px;
+  font-weight: var(--ps-weight-bold);
+  height: 13.4%;
+  left: var(--x);
+  min-height: 0;
+  padding: 0;
+  position: absolute;
+  text-align: center;
+  text-transform: uppercase;
+  top: var(--y);
+  touch-action: manipulation;
+  transform: translate(-50%, -50%);
+  width: 13.4%;
+}
+
+.cell.is-error,
+.cell.is-error:focus {
+  background: var(--ps-danger-soft);
+  color: var(--ps-danger);
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+}
+
+.tip {
+  margin-top: var(--ps-space-3);
+  text-align: center;
+}
+
+/* ---------- the answers ---------- */
+
+.results { margin-top: var(--ps-space-5); }
+
+.total {
+  margin: 0;
+  text-align: center;
+}
+
+.total.is-waiting { color: var(--ps-muted); }
+
+.answers.ps-results {
+  max-height: none;
+  overflow: hidden;
+}
+
+.answers.ps-results > li { padding: 0; }
+
+.answer {
+  align-items: baseline;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ps-ink);
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  font: inherit;
+  font-size: var(--ps-text-lg);
+  font-weight: var(--ps-weight-bold);
+  gap: 0 var(--ps-space-2);
+  height: auto;
+  justify-content: flex-start;
+  letter-spacing: 0.04em;
+  min-height: 42px;
+  padding: 8px var(--ps-space-4);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: normal;
+  width: 100%;
+}
+
+.answer:focus-visible { outline-offset: -2px; }
+
+.answer .next {
+  color: var(--ps-muted);
+  font-weight: 400;
+}
+
+.answer[aria-pressed="true"] {
+  background: var(--ps-accent-soft);
+  color: var(--ps-accent-ink);
+}
+
+.answer[aria-pressed="true"] .next { color: inherit; }
+
+@media (hover: hover) {
+  .answer:not([aria-pressed="true"]):hover { background: var(--ps-surface-2); }
+}
+
+@media (min-width: 960px) {
+  .results { margin-top: 0; }
+  .total { text-align: left; }
+}

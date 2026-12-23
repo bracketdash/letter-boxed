@@ -1,0 +1,12 @@
+{
+  "name": "letter-boxed",
+  "private": true,
+  "description": "Type in the twelve letters of a Letter Boxed puzzle to see the ways to use them all in the fewest words.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.2",
+    "playset-words": "^1.1.2"
+  }
+}
