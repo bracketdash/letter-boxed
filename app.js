@@ -172,7 +172,7 @@
       const n = answers[0].words.length, many = answers.length >= B.MOST;
       el.total.textContent = `${many ? `The best ${B.MOST} ways` : plural(answers.length, "way")} to do it in ${plural(n, "word")}. Tap one to draw it.`;
     } else if (rare.length) el.total.textContent = "It can't be done with common words alone.";
-    else el.total.textContent = "No words use all of these letters.";
+    else el.total.textContent = "There's no way to do it in five words or fewer.";
 
     el.answers.hidden = !answers.length;
     el.answers.replaceChildren(...answers.map(item));

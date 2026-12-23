@@ -64,7 +64,7 @@
   /**
    * The ways to use all twelve letters: { words, answers, rare }. `answers` are made of
    * common words, in the fewest words that work (up to `most`), the best known first; `rare`
-   * are the ones as short, or shorter, that need a rarer word. Each is { words, common }.
+   * are the ones in one or two words, as short or shorter, that need a rarer word. Each is { words, common }.
    */
   function solve(letters, most = 5) {
     letters = cleanLetters(letters);

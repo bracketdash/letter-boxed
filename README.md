@@ -12,7 +12,7 @@ Finds the ways to use all twelve letters of a Letter Boxed puzzle in the fewest 
 
 A word has 3 letters or more, never takes two letters in a row from the same side, and starts with the last letter of the word before it.
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the main list uses only common ones (those among the 46,000 most used). Answers that are as short, or shorter, but need a rarer word are tucked away below it: the game may or may not take them. Rude words are left out.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the main list uses only common ones (those among the 46,000 most used). Answers in one or two words that are as short, or shorter, but need a rarer word are tucked away below it: the game may or may not take them. Rude words are left out.
 
 ## How it works
 
