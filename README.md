@@ -12,7 +12,7 @@ Finds the ways to use all twelve letters of a Letter Boxed puzzle in the fewest 
 
 A word has 3 letters or more, never takes two letters in a row from the same side, and starts with the last letter of the word before it.
 
-Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with Playset's words plugin. The real game leaves out obscure words, so the main list uses only common ones (those among the 46,000 most used). Answers that are as short, or shorter, but need a rarer word are tucked away below it: the game may or may not take them.
+Words come from the ENABLE word-game list (about 173,000 words, no names), which comes with AnnaGram. The real game leaves out obscure words, so the main list uses only common ones (those among the 46,000 most used). Answers that are as short, or shorter, but need a rarer word are tucked away below it: the game may or may not take them.
 
 ## How it works
 
@@ -22,6 +22,6 @@ A random puzzle starts from two well-known words that chain together and have tw
 
 ## Built with
 
-[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the box and shuffles the letters for a random puzzle, and its words plugin brings the ENABLE list and the `common` list of the most used words. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `boxed.js` (the rules, the search and the random puzzles) and `styles.css`. Open `index.html` straight from disk, or see it live.
+[Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, the help window and the light / dark / system switch. Its utils plugin saves the box and shuffles the letters for a random puzzle, and [AnnaGram](https://bracketdash.github.io/anna-gram/), a word library that plugs into Playset, brings the ENABLE list and the `common` list of the most used words. All of it loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `boxed.js` (the rules, the search and the random puzzles) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
 Tests: `npm install`, then `npm test`. `tests/boxed.test.js` checks the words and the answers against the rules written out plainly over the whole word list, that random boxes only get answers that follow the rules, and the random puzzles.

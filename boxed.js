@@ -7,22 +7,16 @@
 (function (root) {
   "use strict";
 
-  const Words = (root.Playset && root.Playset.words) || require("playset-words");
+  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 
   const SIZE = 12;
   const SIDE = 3; // letters on a side
   const MIN = 3;
   const MOST = 60; // answers to list
-  const A = 97; // "a"
   const RARE = 1e6; // the rank of a word that isn't on the common list
 
-  /** A bit for each letter a word uses: a is 1, b is 2, c is 4 and so on. */
-  function mask(word) {
-    let m = 0;
-    for (let i = 0; i < word.length; i++) m |= 1 << (word.charCodeAt(i) - A);
-    return m;
-  }
+  const { mask } = Words; // a bit for each letter a word uses
 
   /** The letters a typed text gives: lowercase a to z only, at most twelve. Repeats are kept, so the page can point them out. */
   function cleanLetters(text) {
@@ -40,7 +34,7 @@
   let dict = null;
   function dictionary() {
     if (dict) return dict;
-    const rank = new Map(Words.list("common").map((w, i) => [w, i]));
+    const rank = Words.ranks("common");
     const words = Words.list("enable").filter((w) => w.length >= MIN && !/(.)\1/.test(w)); // a double letter never fits
     dict = words.map((word) => ({ word, mask: mask(word), rank: rank.has(word) ? rank.get(word) : RARE }));
     return dict;
