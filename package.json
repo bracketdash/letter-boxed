@@ -3,7 +3,8 @@
   "private": true,
   "description": "Type in the twelve letters of a Letter Boxed puzzle to see the ways to use them all in the fewest words.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   },
   "devDependencies": {
     "playset": "^1.1.2",
