@@ -143,6 +143,20 @@
   .answer:not([aria-pressed="true"]):hover { background: var(--ps-surface-2); }
 }
 
+/* On a phone the box stays at the top while the answers scroll under it, so the one that's
+   picked can be seen (a big screen keeps the whole pane in view). Not on a short screen, or
+   with the keyboard up, where it would leave no room for the answers. */
+@media (max-width: 959px) and (min-height: 600px) {
+  .box {
+    background: var(--ps-page);
+    box-shadow: 0 0 0 100vmax var(--ps-page);
+    clip-path: inset(0 -100vmax);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+}
+
 @media (min-width: 960px) {
   .results { margin-top: 0; }
   .total { text-align: left; }
